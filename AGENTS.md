@@ -5,6 +5,11 @@ Develop original analytics for paid distribution inside the owner's platforms. T
 
 The owner delegates routine research, implementation, testing, and narrow validated Analytics-lab merges. No spending, external contracts, licensing changes, physical actuation, or production/commercial release is delegated. An IP/software attorney should review commercial legal terms before release; engineering provenance checks are not a legal opinion.
 
+## Face-search direction
+The owner wants both authorized reference-photo search of recorded footage and enrolled watchlist alerts as future capabilities. Face recognition and biometric matching are not prohibited project-wide. They are separate from face detection/blur and from the existing non-biometric forensic and appearance contracts; do not silently expand those contracts or treat a match as verified identity or authorization for action.
+
+Existing evidence-lane restrictions, public-webcam policy, privacy defaults, and prohibitions on real customer media and biometric references in CI remain in force. Before using a recognition donor or real biometric data, separately review model/data rights, privacy and applicable legal requirements, authorization, security, retention/deletion, and representative accuracy and false-match evaluation. No model, dataset, live capture, production activation or commercial release is approved by this direction alone.
+
 ## Execution loop
 Read live main, this file, docs/PROJECT_STATE.md, ops/efficiency-policy.json, open PRs, and actual CI. Continue one implementation PR at a time; never create a competing successor. Fix the first demonstrated failure before scope expansion. Use small concrete code and test increments rather than status-only commits or repeated redesigns. Check head freshness before writing; do not force push. Merge only when the exact current head has verified passing required tests and no unresolved regression. An unrun check is unknown, not passed. Do not lower quality gates to get green.
 

@@ -1,3 +1,12 @@
+## Owner direction: face search and watchlist alerts
+
+The owner wants authorized reference-photo search of recorded footage and
+enrolled watchlist alerts. These are future capabilities, not implemented or
+qualified features. They require a separate biometric boundary and reviewed
+donor, data rights, privacy, security, retention, authorization and accuracy
+gates. Existing public-webcam and evidence-lane restrictions still apply.
+The current non-biometric forensic and appearance contracts remain unchanged.
+
 ## October 20 measured public-webcam accuracy
 
 The first PR check exposed a missed branch exclusion: the new evidence prefix
@@ -1063,8 +1072,8 @@ The required secondary path remains:
 
 Candidate events never infer injury, cause, fault, intent, negligence or medical condition. Existing detector/temporal behavior and hard negatives remain protected while higher-priority shared perception/evaluation work advances.
 
-## Face detection + automated/selectable blurring — ~90% ENGINEERING maturity; feature expansion stopped
-The privacy/product boundary is already in place independently of model admission: normalized face boxes, immutable local-model verification, replaceable detector adapter, default-on Gaussian blur with bounded box expansion, permission-gated unblur/reblur, unauthorized-unblur denial, input-frame immutability, bounded face counts, and privacy audit state containing no biometric identity. Face recognition, embeddings, ReID and identity matching remain explicitly out of scope.
+## Face detection + automated/selectable blurring — ~90% ENGINEERING maturity
+The privacy/product boundary is already in place independently of model admission: normalized face boxes, immutable local-model verification, replaceable detector adapter, default-on Gaussian blur with bounded box expansion, permission-gated unblur/reblur, unauthorized-unblur denial, input-frame immutability, bounded face counts, and privacy audit state containing no biometric identity. Face recognition, embeddings, ReID and identity matching are not part of this existing boundary.
 
 ### October 1 privacy-cap regression repair
 The OIDv4 and YuNet parsers previously discarded admitted detections above `max_faces`, hiding overflow from downstream privacy enforcement. They now raise `RuntimeError` on the first excess admitted face instead of returning a partial detection set. At the cap, all admitted boxes remain available for blur in deterministic order. Only faces surviving the existing class/threshold/geometry filters count toward the cap; those filters and the frozen OIDv4 threshold are unchanged.
@@ -1076,7 +1085,7 @@ Local verification: the new overflow regression reproduced 24 failing subcases o
 ### September 24 engineering-maturity checkpoint
 PR #110 hardened the reusable standard-OID/OpenVINO runtime so model conversion/CPU compilation occurs once per runtime instance and subsequent detections reuse the compiled model. Exact head `436854718f2fbc261bc74dc715ad74713473cb30` passed run #274 on unchanged base `d4a76770690171656a789c025ad88aab4511dd3a`; it merged to `main` as `8d42e7110419900a9e8d8ef9f97df80fb0774fdd`, and post-merge run #275 passed. The bounded hardening evidence used only deterministic synthetic input for three sequential calls and recorded compile count, per-call engineering timing, peak process RSS and input immutability. Existing regression coverage includes zero-face output, multiple class-502 filtering, non-face rejection, malformed-output fail-closed behavior, default blur, denied-unblur remains blurred, authorized-unblur passthrough, input immutability, max-face bounds, and bounded large-region Gaussian planning. The earlier admitted CC0 real portrait remains the sole real-person execution sample and is not a basis for an accuracy claim.
 
-Face is therefore recorded as approximately **90% ENGINEERING maturity only**. This is not commercial accuracy, release approval, biometric identity functionality, or a product-performance claim. The remaining gates are: broader rights-cleared held-out evidence across face scale, pose, lighting, multiple faces and no-face negatives; packaging/native-dependency notices and redistribution review; long-run soak/resource/performance validation on representative supported hardware; and explicit commercial-release approval. Do not tune the frozen `0.50` threshold from the one admitted real source and do not add recognition, embeddings, ReID or identity matching.
+Face is therefore recorded as approximately **90% ENGINEERING maturity only**. This is not commercial accuracy, release approval, biometric identity functionality, or a product-performance claim. The remaining gates are: broader rights-cleared held-out evidence across face scale, pose, lighting, multiple faces and no-face negatives; packaging/native-dependency notices and redistribution review; long-run soak/resource/performance validation on representative supported hardware; and explicit commercial-release approval. Do not tune the frozen `0.50` threshold from the one admitted real source. The owner's separate face-search direction above does not expand this detection/blur evidence lane.
 
 ### Donor-screen outcome
 The first face donor screen remained fail-closed:
